@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Gloss & Glow</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .checkout-wrapper {
+            max-width: 1150px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .checkout-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .checkout-heading h1 {
+            font-size: 42px;
+            color: #3E2723;
+        }
+
+        .checkout-heading p {
+            color: #80695B;
+            margin-top: 10px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 0.9fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .checkout-card {
+            background: rgba(255, 248, 240, 0.97);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #E8D9C9;
+            box-shadow: 0 10px 30px rgba(62,39,35,0.10);
+        }
+
+        .checkout-card h2 {
+            color: #3E2723;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .checkout-group {
+            margin-bottom: 20px;
+        }
+
+        .checkout-group label {
+            display: block;
+            color: #3E2723;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .checkout-group input,
+        .checkout-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D8C2AE;
+            border-radius: 10px;
+            background: white;
+            color: #3E2723;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .checkout-group input:focus,
+        .checkout-group textarea:focus {
+            border-color: #A67C52;
+            box-shadow: 0 0 0 3px rgba(166,124,82,0.12);
+        }
+
+        .checkout-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .payment-option {
+            padding: 18px;
+            background: white;
+            border: 1px solid #D8C2AE;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #3E2723;
+        }
+
+        .payment-option input {
+            accent-color: #A67C52;
+            width: 18px;
+            height: 18px;
+        }
+
+        .payment-option i {
+            color: #A67C52;
+            font-size: 22px;
+        }
+
+        .checkout-product {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #E8D9C9;
+        }
+
+        .checkout-product img {
+            width: 75px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .checkout-product-info {
+            flex: 1;
+        }
+
+        .checkout-product-info h4 {
+            color: #3E2723;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .checkout-product-info p {
+            color: #80695B;
+            font-size: 12px;
+        }
+
+        .checkout-product-price {
+            color: #3E2723;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 18px 0;
+            color: #72594E;
+            font-size: 14px;
+        }
+
+        .summary-total {
+            border-top: 1px solid #D8C2AE;
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 19px;
+            font-weight: 700;
+            color: #3E2723;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 17px;
+            background: #A67C52;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .place-order-btn:hover {
+            background: #3E2723;
+            transform: translateY(-2px);
+        }
+
+        .place-order-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .empty-checkout {
+            text-align: center;
+            padding: 30px 10px;
+            color: #72594E;
+        }
+
+        .empty-checkout i {
+            font-size: 40px;
+            color: #A67C52;
+            margin-bottom: 15px;
+        }
+
+        .empty-checkout a {
+            color: #A67C52;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            background: #FFF8F0;
+            border-radius: 20px;
+            border: 1px solid #D8C2AE;
+            margin: 30px auto;
+            max-width: 650px;
+        }
+
+        .success-message i {
+            font-size: 55px;
+            color: #6B8E68;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            color: #3E2723;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 12px;
+        }
+
+        .success-message p {
+            color: #72594E;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 800px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-heading h1 {
+                font-size: 32px;
+            }
+
+            .checkout-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="checkout-page">
+
+    <!-- Navigation -->
+    <header>
+        <a href="index.html" class="logo">
+            <span class="brand-text">Gloss&amp;Glow</span>
+            <div class="logo-sparkle">
+                <i class="fa-solid fa-star"></i>
+            </div>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+
+            <div class="nav-icons">
+                <a href="cart.html" style="color:inherit;">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Checkout Heading -->
+    <main class="checkout-wrapper">
+
+        <div class="checkout-heading">
+            <h1>Complete Your Order</h1>
+            <p>You're just one step away from your beauty essentials!</p>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>Thank You for Your Order!</h2>
+            <p>Your order has been submitted successfully.</p>
+            <p>Order Number: <strong id="orderNumber"></strong></p>
+            <p>Payment Method: Cash on Delivery</p>
+            <br>
+            <a href="shop.html" class="btn-primary">Continue Shopping</a>
+        </div>
+
+        <div class="checkout-layout" id="checkoutLayout">
+
+            <!-- Customer Information -->
+            <div class="checkout-card">
+
+                <h2><i class="fa-solid fa-user"></i> Delivery Information</h2>
+
+                <form id="checkoutForm">
+
+                    <div class="checkout-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="checkout-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="checkout-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone"
+                               placeholder="03XXXXXXXXX"
+                               pattern="03[0-9]{9}"
+                               title="Enter a valid Pakistani mobile number starting with 03"
+                               required>
+                    </div>
+
+                    <div class="checkout-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city"
+                               placeholder="Enter your city" required>
+                    </div>
+
+                    <div class="checkout-group">
+                        <label for="address">Complete Delivery Address *</label>
+                        <textarea id="address" name="address"
+                                  placeholder="House number, street, area and city..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="checkout-group">
+                        <label for="notes">Additional Notes (Optional)</label>
+                        <textarea id="notes" name="notes"
+                                  placeholder="Any special delivery instructions..."></textarea>
+                    </div>
+
+                    <h2><i class="fa-solid fa-wallet"></i> Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment"
+                               value="Cash on Delivery" checked>
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <span>Cash on Delivery (COD)</span>
+                    </label>
+
+                    <button type="submit" class="place-order-btn"
+                            id="placeOrderBtn">
+                        Place Order <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="checkout-card">
+
+                <h2><i class="fa-solid fa-bag-shopping"></i> Your Order</h2>
+
+                <div id="checkoutProducts"></div>
+
+                <div id="emptyCheckout" class="empty-checkout"
+                     style="display:none;">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <h3>Your Cart is Empty</h3>
+                    <p>Add some beauty products before checkout.</p>
+                    <a href="shop.html">Explore Products</a>
+                </div>
+
+                <div id="priceSummary">
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">Rs. 0</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery Charges</span>
+                        <strong id="delivery">Rs. 200</strong>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <strong id="grandTotal">Rs. 0</strong>
+                    </div>
+
+                    <p style="font-size:12px; color:#80695B; margin-top:15px;">
+                        <i class="fa-solid fa-lock"></i>
+                        Your order details will be handled securely.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="checkout.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Gloss & Glow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="product-page">
+
+    <header>
+        <a href="index.html" class="logo" style="text-decoration: none;">
+            <span class="brand-text">Gloss&amp;Glow</span>
+            <div class="logo-sparkle"><i class="fa-solid fa-star"></i></div>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#shop">Shop</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <div class="nav-icons">
+                <a href="cart.html" style="color: inherit;"><i class="fa-solid fa-cart-shopping cart-icon"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <section style="padding: 80px 5%; min-height: 90vh; display: flex; justify-content: center; align-items: center;">
+        <div id="productDetails" style="width: 100%; max-width: 1000px;"></div>
+    </section>
+
+    <script src="product.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+        const product = products.find(p => p.id === productId);
+        const detailsContainer = document.getElementById('productDetails');
+
+        if (product) {
+            detailsContainer.innerHTML = `
+                <div class="glass-container" style="display: flex; gap: 50px; flex-wrap: wrap; padding: 40px; border-radius: 20px;">
+                    <div style="flex: 1; min-width: 300px;">
+                        <img src="${product.image}" alt="${product.name}" style="width: 100%; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    </div>
+                    <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+                        <span class="product-category" style="font-size: 14px; margin-bottom: 10px; color: var(--dark-pink);">${product.category}</span>
+                        <h1 style="font-size: 42px; color: var(--dark-pink); margin-bottom: 15px;">${product.name}</h1>
+                        <p style="font-size: 24px; font-weight: 700; color: #333; margin-bottom: 20px;">Rs. ${product.price.toLocaleString()}</p>
+                        
+                        <p style="color: var(--text-color); line-height: 1.8; margin-bottom: 30px;">
+                            Experience the luxurious touch of Gloss & Glow. This premium ${product.category.toLowerCase()} is formulated to enhance your natural beauty, providing a flawless finish that lasts all day. Perfect for everyday wear or special occasions.
+                        </p>
+
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <button onclick="addToCart(${product.id})" class="btn-primary" style="font-size: 16px;">
+                                <i class="fa-solid fa-cart-plus" style="margin-right: 10px;"></i> Add to Cart
+                            </button>
+                            <a href="index.html#shop" style="text-decoration: none; color: var(--dark-pink); font-weight: 600;">Back to Shop</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            detailsContainer.innerHTML = `<div class="glass-container" style="padding: 40px; text-align: center;"><h2 style="color: var(--dark-pink);">Product not found. <a href="index.html" style="color: var(--primary-pink);">Go back home</a></h2></div>`;
+        }
+
+        function addToCart(id) {
+            const productToAdd = products.find(p => p.id === id);
+            let cart = JSON.parse(localStorage.getItem('glossAndGlowCart')) || [];
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) { existingItem.quantity += 1; } 
+            else { cart.push({ ...productToAdd, quantity: 1 }); }
+
+            localStorage.setItem('glossAndGlowCart', JSON.stringify(cart));
+            alert(`${productToAdd.name} has been added to your cart!`);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Gloss & Glow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="shop-page">
+
+    <!-- Navigation -->
+    <header>
+        <a href="index.html" class="logo" style="text-decoration: none;">
+            <span class="brand-text">Gloss&amp;Glow</span>
+            <div class="logo-sparkle"><i class="fa-solid fa-star"></i></div>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <div class="nav-icons">
+                <a href="cart.html" style="color: inherit;"><i class="fa-solid fa-cart-shopping cart-icon"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Shop Layout with Sidebar -->
+    <section style="padding: 40px 5%; min-height: 90vh;">
+        <div style="width: 100%; max-width: 1300px; margin: 0 auto;">
+            
+            <!-- NEW: Large Category Banner -->
+            <div class="category-banner">
+                <div class="banner-text">
+                    <div class="breadcrumb">
+                        <a href="index.html#shop" style="text-decoration: none; color: inherit; margin-right: 10px;">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        Home / Collections / <span id="bannerCategoryName">All Products</span>
+                    </div>
+                    <h1 id="bannerTitle">All Products</h1>
+                    <span class="banner-badge" id="bannerProductCount">0 products</span>
+                </div>
+                
+                <div class="banner-images">
+                    <img id="bannerImg1" class="b-img img1" src="" alt="Product 1">
+                    <img id="bannerImg2" class="b-img img2" src="" alt="Product 2">
+                    <img id="bannerImg3" class="b-img img3" src="" alt="Product 3">
+                </div>
+            </div>
+
+            <div class="shop-layout">
+                <!-- Left Sidebar -->
+                <aside class="sidebar">
+                    <h3>CATEGORIES</h3>
+                    <ul id="sidebarCategoryList">
+                        <!-- Categories injected by JS -->
+                    </ul>
+
+                    <!-- Availability Filter -->
+                    <div class="filter-group">
+                        <h3>FILTER BY</h3>
+                        <h4>Availability</h4>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="inStockFilter" checked onchange="applyFilters()">
+                            <span>In stock</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="outOfStockFilter" checked onchange="applyFilters()">
+                            <span>Out of stock</span>
+                        </label>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <h4>Price (Rs)</h4>
+                        <div class="price-inputs">
+                            <input type="number" id="minPriceInput" placeholder="Min" min="0">
+                            <input type="number" id="maxPriceInput" placeholder="Max" min="0">
+                        </div>
+                        <button class="btn-apply-price" onclick="applyFilters()">Apply Price</button>
+                    </div>
+                </aside>
+
+                <!-- Right Main Content -->
+                <main class="main-content">
+                    <!-- Results Count & Discover More -->
+                    <div class="top-bar" style="margin-bottom: 20px;">
+                        <p id="resultsCount" style="color: var(--text-light); font-size: 14px;"></p>
+                    </div>
+                    
+                    <!-- Product Grid -->
+                    <div class="product-grid" id="productGrid"></div>
+
+                    <!-- Discover More Button -->
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button id="discoverMoreBtn" class="btn-primary" style="display: none;">Discover More</button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add to Cart Modal -->
+    <div id="productModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-image">
+                <img id="modalImg" src="" alt="Product">
+            </div>
+            <div class="modal-details">
+                <h2 id="modalTitle">Product Name</h2>
+                <p class="modal-subtitle">Choose a shade / size and add it to your cart.</p>
+                <div class="form-group">
+                    <label>Choose your shade / size</label>
+                    <select id="modalShade">
+                        <option value="">Select an option</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="modalQuantity" value="1" min="1">
+                </div>
+                <button class="btn-modal-add" onclick="confirmAddToCart()">Add to Cart</button>
+                <button class="btn-continue-shopping" onclick="closeModal()">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="product.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

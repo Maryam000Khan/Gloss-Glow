@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gloss & Glow | Beauty Beyond Limits</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <a href="index.html" class="logo" style="text-decoration: none;">
+            <span class="brand-text">Gloss&amp;Glow</span>
+            <div class="logo-sparkle"><i class="fa-solid fa-star"></i></div>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <div class="nav-icons">
+                <a href="cart.html" style="color: inherit;"><i class="fa-solid fa-cart-shopping cart-icon"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Beauty Beyond Limits</h1>
+            <p>Discover the ultimate collection of premium cosmetics. From flawless foundations to glowing serums, redefine your beauty routine with Gloss & Glow.</p>
+            <a href="#shop" class="btn-primary">Shop The Collection</a>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="shop-section page-bg" id="shop" style="padding: 60px 5%; min-height: 100vh;">
+        <div style="width: 100%; max-width: 1200px; margin: 0 auto;">
+            
+            <!-- Global Search Bar -->
+            <div class="top-search-wrapper">
+                <div class="top-search-box">
+                    <i class="fa-solid fa-search" style="color: #999;"></i>
+                    <input type="text" id="homeSearchInput" placeholder="Search collections and products... (Press Enter)" onkeypress="handleHomeSearch(event)">
+                </div>
+            </div>
+
+            <!-- Collections Grid View -->
+            <div id="collectionsView">
+                <h2 class="collections-title">COLLECTIONS</h2>
+                <div class="collections-grid" id="collectionsGrid">
+                    <!-- Category cards injected by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+   <div class="social-links">
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/im_maryam.khan/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://https://www.facebook.com/share/1CyVXF4Zt4//"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Facebook">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@im_mari.k"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+
+</div>
+    <script src="product.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

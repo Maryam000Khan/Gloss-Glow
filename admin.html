@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Gloss & Glow</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="admin-logo">
+                <h2>Gloss<span>&</span>Glow</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="active">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Dashboard
+                </a>
+
+                <a href="#orders">
+                    <i class="fa-solid fa-box"></i>
+                    Orders
+                </a>
+
+                <a href="#products">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    Products
+                </a>
+
+                <a href="#stock">
+                    <i class="fa-solid fa-warehouse"></i>
+                    Stock
+                </a>
+
+                <a href="index.html">
+                    <i class="fa-solid fa-store"></i>
+                    View Website
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <i class="fa-solid fa-heart"></i>
+                Gloss & Glow
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Welcome to Gloss & Glow Management</p>
+                </div>
+
+                <div class="admin-profile">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Administrator</span>
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard -->
+            <section id="dashboard">
+
+                <h2 class="section-title">Overview</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                        <p>Total Orders</p>
+                        <h2 id="totalOrders">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p>Total Products</p>
+                        <h2 id="totalProducts">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <p>Pending Orders</p>
+                        <h2 id="pendingOrders">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <p>Total Sales</p>
+                        <h2 id="totalSales">Rs. 0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Orders -->
+            <section id="orders" class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2 class="section-title">Recent Orders</h2>
+                        <p>Manage customer orders</p>
+                    </div>
+
+                    <button onclick="loadDashboard()" class="refresh-btn">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+                </div>
+
+                <div id="message" class="message"></div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Total</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTable">
+
+                            <tr>
+                                <td colspan="7">Loading orders...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+           
+<!-- ==========================================
+     PRODUCT MANAGEMENT
+========================================== -->
+
+<section id="products" class="dashboard-section">
+
+    <h2>Product Management</h2>
+    <p>Manage your Gloss & Glow cosmetics products.</p>
+
+    <!-- Add Product Button -->
+    <button class="save-btn" onclick="showProductForm()">
+        + Add New Product
+    </button>
+
+    <!-- Product Form -->
+    <div id="productFormContainer" style="display: none;">
+
+        <h3 id="productFormTitle">Add New Product</h3>
+
+        <form id="productForm">
+
+            <input type="hidden" id="productId">
+
+            <label>Product Name</label>
+            <input type="text" id="productName" required>
+
+            <label>Description</label>
+            <textarea id="productDescription"></textarea>
+
+            <label>Price (Rs.)</label>
+            <input type="number" id="productPrice" min="0" step="0.01" required>
+
+            <label>Image Path or URL</label>
+            <input type="text" id="productImage"
+                   placeholder="images/product.jpg">
+
+            <label>Category</label>
+            <select id="productCategory" required>
+                <option value="">Select Category</option>
+                <option value="Lip Gloss">Lip Gloss</option>
+                <option value="Highlighter">Highlighter</option>
+                <option value="Face Serum">Face Serum</option>
+                <option value="Primer">Primer</option>
+                <option value="Blush">Blush</option>
+                <option value="Setting Spray">Setting Spray</option>
+                <option value="Face Oil">Face Oil</option>
+                <option value="Eyeshadows">Eyeshadows</option>
+                <option value="Lipsticks">Lipsticks</option>
+                <option value="Foundations">Foundations</option>
+                <option value="Concealer">Concealer</option>
+            </select>
+
+            <label>Stock Quantity</label>
+            <input type="number" id="productStock" min="0" required>
+
+            <button type="submit" class="save-btn">
+                Save Product
+            </button>
+
+            <button type="button" class="save-btn"
+                    onclick="hideProductForm()">
+                Cancel
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Product List -->
+    <h3>All Products</h3>
+
+    <div id="productMessage"></div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="productsTable">
+                <tr>
+                    <td colspan="6">Loading products...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+
+
+            <!-- Stock Placeholder -->
+            
+<!-- ==========================================
+     STOCK MANAGEMENT
+========================================== -->
+
+<section id="stock" class="dashboard-section">
+
+    <h2>Stock Management</h2>
+    <p>Monitor and update your cosmetics inventory.</p>
+
+    <!-- Stock Summary -->
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Products</h3>
+            <p id="stockTotalProducts">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Low Stock Products</h3>
+            <p id="lowStockProducts">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Out of Stock</h3>
+            <p id="outOfStockProducts">0</p>
+        </div>
+
+    </div>
+
+    <!-- Stock Message -->
+    <div id="stockMessage"></div>
+
+    <!-- Stock Table -->
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Available Stock</th>
+                    <th>Stock Status</th>
+                    <th>Update Stock</th>
+                </tr>
+            </thead>
+
+            <tbody id="stockTable">
+                <tr>
+                    <td colspan="6">Loading stock...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+
+        </main>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>
